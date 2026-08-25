@@ -1,0 +1,49 @@
+{
+  "labels": [
+    {"chain": "ETH", "address": "0xEXCHANGEA0001", "name": "AlphaExchange Hot Wallet", "entity_type": "exchange", "label_type": "known_deposit_address", "source": "internal_registry", "confidence": 0.97},
+    {"chain": "ETH", "address": "0xVASPBETA0002", "name": "BetaVASP Custody", "entity_type": "VASP", "label_type": "known_deposit_address", "source": "internal_registry", "confidence": 0.9},
+    {"chain": "ETH", "address": "0xMIXERX0003", "name": "ObscuraMix", "entity_type": "mixer", "label_type": "known_mixer", "source": "internal_registry", "confidence": 0.85},
+    {"chain": "ETH", "address": "0xBRIDGEY0004", "name": "CrossBridge Router", "entity_type": "bridge", "label_type": "known_bridge", "source": "internal_registry", "confidence": 0.88},
+    {"chain": "TRON", "address": "TVASPGAMMA0005", "name": "GammaVASP Deposit", "entity_type": "VASP", "label_type": "known_deposit_address", "source": "internal_registry", "confidence": 0.93},
+    {"chain": "BTC", "address": "1EXCHANGEDELTA0006", "name": "DeltaExchange Cold Wallet", "entity_type": "exchange", "label_type": "known_deposit_address", "source": "internal_registry", "confidence": 0.9}
+  ],
+  "wallets_seed": {
+    "ETH:0xSUSPECT0001": {
+      "description": "Demo 1 - Direct attribution",
+      "transactions": [
+        {"tx_hash": "0xtx1a", "sender": "0xSUSPECT0001", "receiver": "0xINTER0011", "amount": 5.0, "asset": "ETH", "hop": 1, "block_offset_min": 0},
+        {"tx_hash": "0xtx1b", "sender": "0xINTER0011", "receiver": "0xEXCHANGEA0001", "amount": 4.9, "asset": "ETH", "hop": 2, "block_offset_min": 12}
+      ]
+    },
+    "ETH:0xSUSPECT0002": {
+      "description": "Demo 2 - Complex layering / fan-out / mixer / convergence",
+      "transactions": [
+        {"tx_hash": "0xtx2a", "sender": "0xSUSPECT0002", "receiver": "0xLAYER0021", "amount": 10.0, "asset": "ETH", "hop": 1, "block_offset_min": 0},
+        {"tx_hash": "0xtx2b", "sender": "0xLAYER0021", "receiver": "0xLAYER0022", "amount": 3.3, "asset": "ETH", "hop": 2, "block_offset_min": 2},
+        {"tx_hash": "0xtx2c", "sender": "0xLAYER0021", "receiver": "0xLAYER0023", "amount": 3.3, "asset": "ETH", "hop": 2, "block_offset_min": 2},
+        {"tx_hash": "0xtx2d", "sender": "0xLAYER0021", "receiver": "0xLAYER0024", "amount": 3.3, "asset": "ETH", "hop": 2, "block_offset_min": 3},
+        {"tx_hash": "0xtx2e", "sender": "0xLAYER0022", "receiver": "0xMIXERX0003", "amount": 3.2, "asset": "ETH", "hop": 3, "block_offset_min": 5},
+        {"tx_hash": "0xtx2f", "sender": "0xLAYER0023", "receiver": "0xMIXERX0003", "amount": 3.2, "asset": "ETH", "hop": 3, "block_offset_min": 6},
+        {"tx_hash": "0xtx2g", "sender": "0xLAYER0024", "receiver": "0xMIXERX0003", "amount": 3.2, "asset": "ETH", "hop": 3, "block_offset_min": 6},
+        {"tx_hash": "0xtx2h", "sender": "0xMIXERX0003", "receiver": "0xVASPBETA0002", "amount": 9.1, "asset": "ETH", "hop": 4, "block_offset_min": 40}
+      ]
+    },
+    "ETH:0xSUSPECT0003": {
+      "description": "Demo 3 - Cross-chain via bridge to TRON VASP",
+      "transactions": [
+        {"tx_hash": "0xtx3a", "sender": "0xSUSPECT0003", "receiver": "0xBRIDGEY0004", "amount": 7.5, "asset": "ETH", "hop": 1, "block_offset_min": 0},
+        {"tx_hash": "trontx3b", "sender": "TBRIDGEOUT0031", "receiver": "TVASPGAMMA0005", "amount": 7.4, "asset": "TRX", "hop": 2, "block_offset_min": 18, "chain": "TRON", "cross_chain_ref": "0xBRIDGEY0004"}
+      ]
+    },
+    "BTC:1SUSPECT0004": {
+      "description": "Demo 4 - Uncertainty / multiple weak candidates",
+      "transactions": [
+        {"tx_hash": "btctx4a", "sender": "1SUSPECT0004", "receiver": "1UNK0041", "amount": 0.4, "asset": "BTC", "hop": 1, "block_offset_min": 0},
+        {"tx_hash": "btctx4b", "sender": "1UNK0041", "receiver": "1UNK0042", "amount": 0.2, "asset": "BTC", "hop": 2, "block_offset_min": 30},
+        {"tx_hash": "btctx4c", "sender": "1UNK0041", "receiver": "1UNK0043", "amount": 0.19, "asset": "BTC", "hop": 2, "block_offset_min": 33},
+        {"tx_hash": "btctx4d", "sender": "1UNK0042", "receiver": "1EXCHANGEDELTA0006", "amount": 0.05, "asset": "BTC", "hop": 3, "block_offset_min": 400},
+        {"tx_hash": "btctx4e", "sender": "1UNK0043", "receiver": "1UNK0044", "amount": 0.18, "asset": "BTC", "hop": 3, "block_offset_min": 50}
+      ]
+    }
+  }
+}
